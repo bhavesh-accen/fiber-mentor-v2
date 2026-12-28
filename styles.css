@@ -120,7 +120,10 @@ button,input,select,textarea{font-family:inherit}
 .hc{height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:11.5px}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);font-weight:700;margin-top:10px}.lg span{display:inline-flex;gap:6px;align-items:center}.lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
 /* trend */
-.trend{width:100%;height:170px}
+.trend,.growth{display:block;width:100%;height:auto;max-height:200px}.growth{max-height:120px}
+.spark{display:block;width:100%;max-width:120px;height:26px;margin-top:2px}
+.illo{display:block;flex:none}.es{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 22px}.es b{color:var(--navy);font-size:14.5px}.es span{font-size:12.5px;font-weight:600}
+.hs .illo{margin-bottom:-4px}.lgs .illo{border-radius:50%;background:#fff;padding:6px}
 /* form */
 .fld label{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
 .inp,.fld select,textarea.ta{width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;color:var(--navy);font-weight:600;outline:none;background:#fff}
