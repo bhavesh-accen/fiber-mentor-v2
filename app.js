@@ -15,7 +15,7 @@ const P = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', star: '<path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.2L12 17l-5.5 3 1-6.2L3 9.5l6.3-.9z"/>',
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', swap: '<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', swap: '<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>', clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 };
 const I = (n, s) => `<svg viewBox="0 0 24 24" width="${s || 18}" height="${s || 18}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n] || ""}</svg>`;
 const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -28,6 +28,17 @@ const avg = a => { const v = a.filter(x => x > 0); return v.length ? v.reduce((p
 const ini = n => n.split(" ").map(x => x[0]).join("").slice(0, 2);
 const sc = v => v >= 4.5 ? "s5" : v >= 3.5 ? "s4" : v >= 2.5 ? "s3" : v >= 1.5 ? "s2" : v > 0 ? "s1" : "s0";
 const todayIso = iso(TODAY);
+
+/* ---------- illustrations (small, one palette) ---------- */
+const ILLO = {
+  find: '<circle cx="60" cy="60" r="44" fill="#e9f2ec"/><path d="M14 92c14-14 28-14 46-4s32 8 46-8" stroke="#9fd0b2" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="52" cy="52" r="16" fill="#fff" stroke="#2f6b4f" stroke-width="3"/><path d="M64 64l16 16" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="47" r="4" fill="#4f8f6e"/><path d="M44 60c2-6 14-6 16 0" stroke="#4f8f6e" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  chart: '<circle cx="60" cy="60" r="44" fill="#e9f2ec"/><rect x="30" y="64" width="12" height="22" rx="3" fill="#9fd0b2"/><rect x="48" y="50" width="12" height="36" rx="3" fill="#4f8f6e"/><rect x="66" y="38" width="12" height="48" rx="3" fill="#2f6b4f"/><path d="M28 48l20-12 16 6 24-18" stroke="#17372a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="24" r="4" fill="#17372a"/>',
+  form: '<circle cx="60" cy="60" r="44" fill="#e9f2ec"/><rect x="38" y="26" width="44" height="58" rx="6" fill="#fff" stroke="#2f6b4f" stroke-width="3"/><path d="M48 44h24M48 54h24M48 64h14" stroke="#9fd0b2" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="78" r="12" fill="#2f6b4f"/><path d="M72 78l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  grad: '<circle cx="60" cy="60" r="44" fill="#e9f2ec"/><path d="M60 34L26 50l34 16 34-16z" fill="#2f6b4f"/><path d="M42 59v14c0 5 8 9 18 9s18-4 18-9V59L60 67z" fill="#4f8f6e"/><path d="M94 50v18" stroke="#17372a" stroke-width="3" stroke-linecap="round"/>',
+  fiber: '<path d="M-10 70c30-30 50 20 90-10s60-20 90-40" stroke="#4f8f6e" stroke-width="3" fill="none" opacity=".55"/><path d="M-10 90c30-30 50 20 90-10s60-20 90-40" stroke="#9fd0b2" stroke-width="2" fill="none" opacity=".6"/><circle cx="150" cy="22" r="3" fill="#d7ecdf"/><circle cx="110" cy="48" r="2.5" fill="#d7ecdf"/><circle cx="40" cy="64" r="2.5" fill="#d7ecdf"/>'
+};
+const illo = (k, s) => `<svg class="illo" viewBox="0 0 120 120" width="${s || 96}" height="${s || 96}" aria-hidden="true">${ILLO[k]}</svg>`;
+const emptyState = (k, t, d) => `<div class="empty es">${illo(k)}<b>${t}</b><span>${d}</span></div>`;
 
 /* ---------- state ---------- */
 let S, uid = 100;
@@ -75,7 +86,7 @@ const editable = f => f.status === "draft" || iso(addD(pd(f.date), CONFIG.editDa
 const late = f => f.subOn && f.subOn > iso(addD(pd(f.date), CONFIG.editDays));
 
 /* ---------- shell ---------- */
-const NAV = [["home", "Home", "home"], ["visits", "Field visits", "truck"], ["forms", "Feedback forms", "form"], ["insights", "Insights", "chart"], ["trainee", "My trainee", "user"]];
+const NAV = [["home", "Home", "home"], ["visits", "Field visits", "truck"], ["forms", "Evaluations", "clip"], ["insights", "Insights", "chart"], ["trainee", "My trainee", "user"]];
 const NAV2 = [["resources", "Resources", "book"], ["history", "Past trainees", "hist"], ["help", "Help", "help"]];
 function shell(body) {
   const ws = weekStats(), cur = ws.find(w => w.state === "now"), due = S.forms.filter(f => f.status === "draft").length;
@@ -93,7 +104,7 @@ function shell(body) {
     <div class="me"><div class="av">${ME.ini}</div><div><b>${ME.name}</b><small>${ME.uid} · Mentor</small></div></div>
   </aside><div class="main">
     <header class="top"><div class="tctx">${S.pair ? `<div class="av tav" style="width:30px;height:30px;font-size:11px">${ini(S.pair.name)}</div><div style="min-width:0">${esc(S.pair.name)} <span>· ${esc(S.pair.cohort)}${cur ? " · Week " + cur.wk : ""}</span></div>` : `<span>No trainee paired yet</span>`}</div>
-      <div class="tr">${S.pair ? `<span class="btn xs" data-a="newform">${I("plus")}New feedback form</span>` : `<span class="btn xs" data-a="find">${I("search")}Find my trainee</span>`}
+      <div class="tr">${S.pair ? `<span class="btn xs" data-a="newform">${I("clip")}Evaluate trainee</span>` : `<span class="btn xs" data-a="find">${I("search")}Find my trainee</span>`}
       <div class="ib" data-a="dd" title="Notifications">${I("bell")}${S.pair && !S.seen ? "<i></i>" : ""}</div>${S.dd ? notif() : ""}</div></header>
     <div class="sc" id="sc"><div class="wrap">${body}</div></div></div></div>`;
 }
@@ -117,24 +128,29 @@ function vHome() {
   const heroTitle = tv && tv.field ? (tv.cancel ? "Today's visit was marked as not happening" : `Field visit with ${S.pair.name.split(" ")[0]} today`) : tv ? tv.label : nxt ? `Next field week starts ${fmt(nxt.first)}` : "All field weeks complete";
   const todo = [];
   if (draft) todo.push(["form", "a", `Finish your draft · ${fmt(pd(draft.date))}`, `${draft.job} · ${draft.r.filter(x => x !== null).length} of ${CRITERIA.length} criteria answered`, `<span class="btn xs" data-a="openform" data-id="${draft.id}">Continue</span>`]);
-  if (cur && cur.sub < CONFIG.formsPerWeek) todo.push(["truck", "", `${CONFIG.formsPerWeek - cur.sub} more form${CONFIG.formsPerWeek - cur.sub > 1 ? "s" : ""} needed this field week`, `Week ${cur.wk} ends ${fmt(cur.last)} · one form per job you observe`, `<span class="btn xs gh" data-a="newform">New form</span>`]);
+  if (cur && cur.sub < CONFIG.formsPerWeek) todo.push(["truck", "", `${CONFIG.formsPerWeek - cur.sub} more form${CONFIG.formsPerWeek - cur.sub > 1 ? "s" : ""} needed this field week`, `Week ${cur.wk} ends ${fmt(cur.last)} · one form per job you observe`, `<span class="btn xs gh" data-a="newform">Evaluate</span>`]);
   ws.filter(w => w.state === "short").forEach(w => todo.push(["alert", "r", `Week ${w.wk} closed with ${w.sub} of ${CONFIG.formsPerWeek} forms`, "You can still add a late form for a visit that happened", `<span class="btn xs gh" data-a="nav" data-v="visits">Review</span>`]));
   if (nxt) todo.push(["cal", "b", `Week ${nxt.wk} · ${nxt.title}`, `${fmt(nxt.first)} – ${fmt(nxt.last)} · ${nxt.fdays.length} field days`, `<span class="btn xs gh" data-a="nav" data-v="visits">View days</span>`]);
   return `<div class="hd"><div><div class="eb">${fmt(TODAY)}</div><div class="h1">Good morning, <em>${ME.name.split(" ")[0]}</em></div><div class="sub">You mentor <b>${esc(S.pair.name)}</b>. Everything here is about their field visits and your feedback.</div></div></div>
   <div class="hero"><div class="hl"><div class="chips"><span class="chip">${I("truck", 13)}${cur ? "Week " + cur.wk + " · " + cur.title : "Between field weeks"}</span>${tv ? `<span class="chip x">${I("cal", 13)}Program day ${(tv.wk - 1) * 5 + tv.d} of 45</span>` : ""}</div>
-    <h2>${heroTitle}</h2><p class="m">${tv && tv.field && !tv.cancel ? `Fill in one feedback form for each job you watch ${S.pair.name.split(" ")[0]} do. ${CONFIG.formsPerWeek} forms are needed across the week. There is no pass or fail.` : "Field days are listed in Field visits. Days in class are run by the instructor."}</p>
-    <div class="chips">${tv && tv.field && !tv.cancel ? (draft && draft.date === todayIso ? `<span class="btn" data-a="openform" data-id="${draft.id}">${I("edit")}Continue today's form</span>` : `<span class="btn" data-a="newform">${I("plus")}Start feedback form</span>`) + `<span class="btn gh" data-a="cancel" data-v="${todayIso}">${I("ban")}Visit didn't happen</span>` : `<span class="btn gh" data-a="nav" data-v="visits">See field visits</span>`}</div></div>
+    <h2>${heroTitle}</h2><p class="m">${tv && tv.field && !tv.cancel ? `Evaluate ${S.pair.name.split(" ")[0]} on each job you watch them do. ${CONFIG.formsPerWeek} forms are needed across the week. There is no pass or fail.` : "Field days are listed in Field visits. Days in class are run by the instructor."}</p>
+    <div class="chips">${tv && tv.field && !tv.cancel ? (draft && draft.date === todayIso ? `<span class="btn" data-a="openform" data-id="${draft.id}">${I("edit")}Continue evaluation</span>` : `<span class="btn" data-a="newform">${I("clip")}Start evaluation</span>`) + `<span class="btn gh" data-a="cancel" data-v="${todayIso}">${I("ban")}Visit didn't happen</span>` : `<span class="btn gh" data-a="nav" data-v="visits">See field visits</span>`}</div></div>
     <div class="hs"><div class="lbl">Forms this field week</div><div class="dial"><svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" stroke="rgba(255,255,255,.18)" stroke-width="11" fill="none"/><circle cx="59" cy="59" r="50" stroke="#9fd0b2" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><div class="v"><b>${cur ? cur.sub : "–"}<small style="font-size:14px"> / ${CONFIG.formsPerWeek}</small></b><span>submitted</span></div></div>
     <p>${cur ? (cur.sub >= CONFIG.formsPerWeek ? "Week complete. Extra forms are welcome." : `Due by ${fmt(cur.last)}.`) + (cur.dr ? ` ${cur.dr} draft waiting.` : "") : "No field week in progress."}</p></div></div>
   <div class="kg">
     ${kpi("form", "Forms submitted", `${subs.length}<small> / ${dueSoFar} needed so far</small>`, `${CONFIG.formsPerWeek} per field week. Counts only submitted forms, not drafts.`, "forms")}
     ${kpi("truck", "Field days completed", `${done}<small> / ${pastF.length}</small>`, pastF.length ? `Field days since you paired, up to today. ${pastF.length - done} marked as not happening.` : "No field day since you paired yet.", "visits")}
-    ${kpi("star", "Average rating", rated.length ? `${wl.toFixed(1)}<small> / 5${rated.length > 1 ? ` · was ${w3.toFixed(1)}` : ""}</small>` : `–`, rated.length ? `Mean of rated criteria in Week ${rated[rated.length - 1].wk}${rated.length > 1 ? ` compared with Week ${rated[0].wk}` : ""}. Feedback only, not a pass mark.` : "Shows after your first submitted form.", "insights")}
+    ${kpi("star", "Average rating", rated.length ? `${wl.toFixed(1)}<small> / 5${rated.length > 1 ? ` · was ${w3.toFixed(1)}` : ""}</small>` + spark(subs.map(f => avg(f.r))) : `–`, rated.length ? `Mean of rated criteria in Week ${rated[rated.length - 1].wk}${rated.length > 1 ? ` compared with Week ${rated[0].wk}` : ""}. Feedback only, not a pass mark.` : "Shows after your first submitted form.", "insights")}
     ${kpi("check", "Forms on time", subs.length ? `${onTime}<small>%</small>` : "–", `Submitted within ${CONFIG.editDays} day of the visit.`, "forms")}
   </div>
-  <div class="g gs"><div class="c"><div class="ct">${I("form")}What needs your attention<span class="r">${todo.length} item${todo.length === 1 ? "" : "s"}</span></div><div class="rows">${todo.length ? todo.map(t => `<div class="row"><div class="ico ${t[1]}">${I(t[0], 16)}</div><div class="rm"><b>${t[2]}</b><span>${t[3]}</span></div>${t[4]}</div>`).join("") : `<div class="empty">You're all caught up.</div>`}</div></div>
+  <div class="g gs"><div class="c"><div class="ct">${I("form")}What needs your attention<span class="r">${todo.length} item${todo.length === 1 ? "" : "s"}</span></div><div class="rows">${todo.length ? todo.map(t => `<div class="row"><div class="ico ${t[1]}">${I(t[0], 16)}</div><div class="rm"><b>${t[2]}</b><span>${t[3]}</span></div>${t[4]}</div>`).join("") : `${emptyState("form", "You're all caught up", "Nothing needs your attention right now.")}`}</div></div>
   ${traineeCard()}</div>
   <div class="c"><div class="ct">${I("truck")}Field weeks<span class="r"><span class="lnk" data-a="nav" data-v="visits">Open field visits →</span></span></div>${weekCards(ws)}${legendWeeks()}</div>`;
+}
+function spark(v) {
+  if (v.length < 2) return "";
+  const W = 120, H = 26, p = v.map((x, i) => [2 + i * (W - 4) / (v.length - 1), 3 + (5 - x) / 4 * (H - 6)]);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rating trend across ${v.length} forms"><polyline fill="none" stroke="#2f6b4f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${p.map(q => q.join(",")).join(" ")}"/><circle cx="${p[p.length - 1][0]}" cy="${p[p.length - 1][1]}" r="3.5" fill="#2f6b4f" stroke="#fff" stroke-width="2"/></svg>`;
 }
 const kpi = (ic, t, v, d, go) => `<div class="k clk" data-a="nav" data-v="${go}"><div class="kt"><span class="ki">${I(ic, 15)}</span>${t}</div><div class="kv">${v}</div><div class="kd">${d}</div></div>`;
 function weekCards(ws, sel) {
@@ -158,10 +174,10 @@ function unpairedHome() {
   <div class="hero"><div class="hl"><span class="chip">${I("search", 13)}Step 1 of 1</span><h2>Find the trainee your manager assigned you</h2>
   <p class="m">Your manager gives you the trainee's name and ID. Search for them, check the cohort and instructor, and confirm. You mentor one trainee at a time.</p>
   <div class="chips"><span class="btn" data-a="find">${I("search")}Find my trainee</span><span class="btn gh" data-a="nav" data-v="help">How it works</span></div></div>
-  <div class="hs"><div class="lbl">What you'll do</div><p>1 · Find and confirm your trainee<br>2 · Take them on field visits<br>3 · Fill in ${CONFIG.formsPerWeek} feedback forms each field week<br>4 · See how they improve</p></div></div>
+  <div class="hs">${illo("find", 84)}<div class="lbl">What you'll do</div><p>1 · Find and confirm your trainee<br>2 · Take them on field visits<br>3 · Evaluate them on ${CONFIG.formsPerWeek} jobs each field week<br>4 · See how they improve</p></div></div>
   ${howTo()}`;
 }
-const howTo = () => `<div class="howto"><div><i>1</i><b>Find your trainee</b><span>Search by name or ID, or browse state → city → cohort.</span></div><div><i>2</i><b>Field visits</b><span>Your trainee rides with you on the field days shown for each field week.</span></div><div><i>3</i><b>Feedback forms</b><span>One form per job you observe. ${CONFIG.formsPerWeek} per field week. No pass or fail.</span></div><div><i>4</i><b>Insights</b><span>See ratings improve week by week and where to focus.</span></div></div>`;
+const howTo = () => `<div class="howto"><div><i>1</i><b>Find your trainee</b><span>Search by name or ID, or browse state → city → cohort.</span></div><div><i>2</i><b>Field visits</b><span>Your trainee rides with you on the field days shown for each field week.</span></div><div><i>3</i><b>Evaluate each job</b><span>Rate the 8 RIDE criteria after each job you observe. ${CONFIG.formsPerWeek} per field week. No pass or fail.</span></div><div><i>4</i><b>Insights</b><span>See ratings improve week by week and where to focus.</span></div></div>`;
 
 /* ---------- field visits ---------- */
 function vVisits() {
@@ -181,7 +197,7 @@ function dayRow(x) {
   else if (x.cancel) { st = `<span class="pill x">Not held · ${esc(x.cancel.reason)}</span>`; act = `<span class="btn xs gh" data-a="undocancel" data-v="${x.key}">Undo</span>`; }
   else if (x.when === "future") st = `<span class="pill x">Upcoming</span>`;
   else { st = x.forms.length ? `<span class="pill g">${x.forms.filter(f => f.status === "submitted").length} form${x.forms.length > 1 ? "s" : ""}</span>` : `<span class="pill a">No form yet</span>`;
-    act = `<span class="btn xs" data-a="newform" data-v="${x.key}">${I("plus")}Add form</span>${x.forms.length ? "" : `<span class="btn xs gh" data-a="cancel" data-v="${x.key}">Didn't happen</span>`}`; }
+    act = `<span class="btn xs" data-a="newform" data-v="${x.key}">${I("clip")}Add evaluation</span>${x.forms.length ? "" : `<span class="btn xs gh" data-a="cancel" data-v="${x.key}">Didn't happen</span>`}`; }
   return `<div class="vday ${cls}"><div class="dt"><span>${DN[x.date.getDay()]}</span><b>${x.date.getDate()}</b></div>
   <div class="rm"><b>${x.field ? "Field visit" : esc(x.label)} ${x.when === "today" ? `<span class="pill t">Today</span>` : ""}</b><span>${fmt(x.date)} · Day ${x.d} of week ${x.wk}${x.cancel && x.cancel.note ? " · " + esc(x.cancel.note) : ""}</span>
   ${x.forms.length ? `<div class="fchips">${x.forms.map(f => `<span class="fc ${f.status === "draft" ? "dr" : ""}" data-a="openform" data-id="${f.id}">${f.status === "draft" ? "Draft · " : ""}${esc(f.job)}${f.status === "submitted" ? " · " + avg(f.r).toFixed(1) : ""}</span>`).join("")}</div>` : ""}</div>
@@ -195,11 +211,11 @@ function vForms() {
   if (S.fs !== "all") list = list.filter(f => f.status === S.fs);
   const fq = (S.fq || "").trim().toLowerCase(); if (fq) list = list.filter(f => (f.job + " " + f.ref + " " + f.str + " " + f.work).toLowerCase().includes(fq));
   const seg = (k, opts) => `<div class="seg">${opts.map(o => `<span class="${S[k] === o[0] ? "on" : ""}" data-a="filt" data-k="${k}" data-v="${o[0]}">${o[1]}</span>`).join("")}</div>`;
-  return `<div class="hd"><div><div class="h1">Feedback forms</div><div class="sub">Every form you've written for ${S.pair.name.split(" ")[0]}. Forms are shared with the trainee and the instructor once submitted.</div></div><div class="r"><span class="btn" data-a="newform">${I("plus")}New feedback form</span></div></div>
+  return `<div class="hd"><div><div class="h1">Evaluations</div><div class="sub">Every form you've written for ${S.pair.name.split(" ")[0]}. Forms are shared with the trainee and the instructor once submitted.</div></div><div class="r"><span class="btn" data-a="newform">${I("clip")}Evaluate trainee</span></div></div>
   <div class="c"><div class="ct" style="gap:10px">${seg("fw", [["all", "All weeks"]].concat(FIELD_WEEKS.map(w => [String(w.wk), "Week " + w.wk])))}${seg("fs", [["all", "All"], ["submitted", "Submitted"], ["draft", "Drafts"]])}<input id="fq2" class="inp" data-in="fq" placeholder="Search job, reference or notes" value="${esc(S.fq)}" aria-label="Search forms" autocomplete="off" style="max-width:240px;padding:6px 12px;font-size:12.5px"><span class="r">${list.length} form${list.length === 1 ? "" : "s"}</span></div>
   <div class="tb h t1"><span>Visit date</span><span>Week</span><span>Job</span><span>Average</span><span>Status</span><span></span></div>
   ${list.length ? list.map(f => { const a = avg(f.r); return `<div class="tb t1 clk" data-a="openform" data-id="${f.id}"><b>${fmtS(pd(f.date))}</b><span>Week ${wkOf(f.date)}</span><div class="rm"><b>${esc(f.job)}${f.safety ? ` <span class="pill r">Safety</span>` : ""}</b><span>${esc(f.ref || "No job reference")}</span></div><span class="sc5 ${f.status === "draft" ? "s0" : sc(a)}">${f.status === "draft" ? "–" : a.toFixed(1)}</span>
-  <span>${f.status === "draft" ? `<span class="pill a">Draft</span>` : late(f) ? `<span class="pill x">Late</span>` : `<span class="pill g">Submitted</span>`}</span><span class="lnk">${editable(f) ? "Edit" : "View"}</span></div>`; }).join("") : `<div class="empty">No forms match these filters. <span class="lnk" data-a="clearfilt">Clear filters</span></div>`}
+  <span>${f.status === "draft" ? `<span class="pill a">Draft</span>` : late(f) ? `<span class="pill x">Late</span>` : `<span class="pill g">Submitted</span>`}</span><span class="lnk">${editable(f) ? "Edit" : "View"}</span></div>`; }).join("") : `<div class="empty es">${illo("form", 80)}<b>No forms match these filters</b><span class="lnk" data-a="clearfilt">Clear filters</span></div>`}
   <div class="lg"><span><i class="s1" style="background:#fbe1df"></i>1 Needs support</span><span><i style="background:#fbecd7"></i>2 Developing</span><span><i style="background:#f3f1df"></i>3 Meets standard</span><span><i style="background:#e6f2ea"></i>4 Strong</span><span><i style="background:#d7ecdf"></i>5 Excellent</span></div>
   <div class="lock" style="margin-top:12px">${I("edit")}<span>You can edit a submitted form until the end of the day after the visit. After that it is locked so the instructor and trainee see a stable record.</span></div></div>`;
 }
@@ -207,7 +223,7 @@ function vForms() {
 /* ---------- insights ---------- */
 function vInsights() {
   const subs = submitted(), ws = weekStats().filter(w => w.sub);
-  if (!subs.length) return `<div class="h1">Insights</div><div class="c empty">Insights appear after your first submitted form.</div>`;
+  if (!subs.length) return `<div class="h1">Insights</div><div class="c">${emptyState("chart", "No insights yet", "Charts appear after your first submitted evaluation.")}</div>`;
   const per = CRITERIA.map((c, i) => avg(subs.map(f => f.r[i]).filter(x => x)));
   const latestWk = ws[ws.length - 1], firstWk = ws[0];
   const lw = CRITERIA.map((c, i) => avg(S.forms.filter(f => f.status === "submitted" && wkOf(f.date) === latestWk.wk).map(f => f.r[i])));
@@ -216,10 +232,12 @@ function vInsights() {
   const flags = subs.filter(f => f.safety).length;
   const gain = latestWk.avg - firstWk.avg;
   /* trend chart */
-  const W = 640, H = 170, pl = 30, pr = 12, pt = 12, pb = 26, pts = subs.map((f, i) => [pl + (subs.length === 1 ? 0 : i * (W - pl - pr) / (subs.length - 1)), pt + (5 - avg(f.r)) * (H - pt - pb) / 4]);
-  const grid = [1, 2, 3, 4, 5].map(v => { const y = pt + (5 - v) * (H - pt - pb) / 4; return `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="#e8efeb"/><text x="${pl - 8}" y="${y + 4}" font-size="10" fill="#7b8a82" text-anchor="end">${v}</text>`; }).join("");
-  const wkBands = []; let prev = 0; subs.forEach((f, i) => { const w = wkOf(f.date); if (w !== prev) { wkBands.push(`<text x="${pts[i][0]}" y="${H - 6}" font-size="10" font-weight="700" fill="#5c6d64" text-anchor="middle">Wk ${w}</text>`); prev = w; } });
-  const chart = `<svg class="trend" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}<polyline fill="none" stroke="#2f6b4f" stroke-width="2.5" points="${pts.map(p => p.join(",")).join(" ")}"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${subs[i].safety ? "#c0453f" : "#2f6b4f"}" stroke="#fff" stroke-width="2"><title>${fmtS(pd(subs[i].date))} · ${subs[i].job} · ${avg(subs[i].r).toFixed(1)}</title></circle>`).join("")}${wkBands.join("")}</svg>`;
+  const W = 640, H = 150, pl = 28, pr = 84, pt = 10, pb = 26, Y = v => pt + (5 - v) * (H - pt - pb) / 4;
+  const pts = subs.map((f, i) => [pl + (subs.length === 1 ? 0 : i * (W - pl - pr) / (subs.length - 1)), Y(avg(f.r))]);
+  const grid = [1, 2, 3, 4, 5].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 3 ? "#9fb8a8" : "#e8efeb"}" ${v === 3 ? 'stroke-dasharray="4 4"' : ""}/><text x="${pl - 8}" y="${Y(v) + 4}" font-size="10" fill="#7b8a82" text-anchor="end">${v}</text>`).join("") + `<text x="${W - pr + 6}" y="${Y(3) + 4}" font-size="10" font-weight="700" fill="#5c6d64">Meets standard</text>`;
+  const wkBands = []; let prev = 0; subs.forEach((f, i) => { const w = wkOf(f.date); if (w !== prev) { if (prev) wkBands.push(`<line x1="${(pts[i - 1][0] + pts[i][0]) / 2}" x2="${(pts[i - 1][0] + pts[i][0]) / 2}" y1="${pt}" y2="${H - pb}" stroke="#e1e9e4" stroke-dasharray="2 4"/>`); wkBands.push(`<text x="${pts[i][0]}" y="${H - 6}" font-size="10" font-weight="700" fill="#5c6d64" text-anchor="middle">Wk ${w}</text>`); prev = w; } });
+  const lp = pts[pts.length - 1], line = pts.map(p => p.join(",")).join(" ");
+  const chart = `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average rating per submitted form, from ${avg(subs[0].r).toFixed(1)} to ${avg(subs[subs.length - 1].r).toFixed(1)}">${grid}${wkBands.join("")}<polygon points="${pl},${Y(1)} ${line} ${lp[0]},${Y(1)}" fill="#2f6b4f" opacity=".07"/><polyline fill="none" stroke="#2f6b4f" stroke-width="2" stroke-linejoin="round" points="${line}"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${subs[i].safety ? "#c0453f" : "#2f6b4f"}" stroke="#fff" stroke-width="2"><title>${fmtS(pd(subs[i].date))} · ${subs[i].job} · ${avg(subs[i].r).toFixed(1)}${subs[i].safety ? " · safety concern" : ""}</title></circle>`).join("")}<text x="${lp[0]}" y="${lp[1] - 10}" font-size="11" font-weight="800" fill="#17372a" text-anchor="middle">${avg(subs[subs.length - 1].r).toFixed(1)}</text></svg>`;
   const heat = `<div class="heat" style="grid-template-columns:minmax(120px,1.4fr) ${ws.map(() => "minmax(56px,1fr)").join(" ")}"><span></span>${ws.map(w => `<span class="hh">Week ${w.wk}</span>`).join("")}
   ${CRITERIA.map((c, i) => `<span class="nm" title="${c[1]}">${SHORT[i]}</span>${ws.map(w => { const v = avg(S.forms.filter(f => f.status === "submitted" && wkOf(f.date) === w.wk).map(f => f.r[i])); return `<span class="hc ${sc(v)}">${v ? v.toFixed(1) : "–"}</span>`; }).join("")}`).join("")}</div>`;
   return `<div class="hd"><div><div class="h1">Insights</div><div class="sub">How ${S.pair.name.split(" ")[0]} is developing in the field, from your forms only. Ratings are feedback, not a pass or fail.</div></div></div>
@@ -227,13 +245,26 @@ function vInsights() {
   ${kpi("chart", "Change since Week " + firstWk.wk, `${gain >= 0 ? "+" : ""}${gain.toFixed(1)}`, `From ${firstWk.avg.toFixed(1)} to ${latestWk.avg.toFixed(1)}.`, "insights")}
   ${kpi("form", "Jobs observed", `${subs.length}`, `Submitted forms across ${ws.length} field week${ws.length > 1 ? "s" : ""}.`, "forms")}
   ${kpi("alert", "Safety concerns raised", `${flags}`, "Forms where you flagged a safety concern. The instructor is told straight away.", "forms")}</div>
-  <div class="c"><div class="ct">${I("chart")}Average rating per form<span class="r">Each dot is one job · red = safety concern raised</span></div>${chart}</div>
+  <div class="g gs"><div class="c"><div class="ct">${I("chart")}Average rating per form<span class="r">Each dot is one job · red = safety concern</span></div>${chart}</div>${mixCard(subs)}</div>
   <div class="g g2"><div class="c"><div class="ct">${I("star")}Strongest now<span class="r">Week ${latestWk.wk}</span></div>${order.slice(0, 3).map(i => hb(i, lw[i], fw[i])).join("")}
   <div class="ct" style="margin-top:14px">${I("alert")}Focus next<span class="r">Lowest in Week ${latestWk.wk}</span></div>${order.slice(-3).reverse().map(i => hb(i, lw[i], fw[i], true)).join("")}
   <div class="lg"><span>Bar = rating out of 5</span><span>▲/▼ = change since Week ${firstWk.wk}</span></div></div>
   <div class="c"><div class="ct">${I("form")}Criteria by field week<span class="r">Average rating</span></div>${heat}
   <div class="lg"><span><i style="background:#fbe1df"></i>1–1.4</span><span><i style="background:#fbecd7"></i>1.5–2.4</span><span><i style="background:#f3f1df"></i>2.5–3.4</span><span><i style="background:#e6f2ea"></i>3.5–4.4</span><span><i style="background:#d7ecdf"></i>4.5–5</span><span><i style="background:#eef1ef"></i>Not observed</span></div></div></div>
-  <div class="c"><div class="ct">${I("star")}All criteria · all forms</div>${CRITERIA.map((c, i) => hb(i, per[i], 0, per[i] < 3)).join("")}</div>`;
+  <div class="g g2"><div class="c"><div class="ct">${I("star")}All criteria · all evaluations</div>${CRITERIA.map((c, i) => hb(i, per[i], 0, per[i] < 3)).join("")}</div>${jobCard(subs)}</div>`;
+}
+function mixCard(subs) {
+  const n = [0, 0, 0, 0, 0, 0]; subs.forEach(f => f.r.forEach(x => { if (x) n[x]++; }));
+  const tot = n.reduce((p, c) => p + c, 0) || 1, cls = ["", "#e3a29d", "#e2b877", "#cbc47a", "#86bb9c", "#2f6b4f"];
+  const parts = [1, 2, 3, 4, 5].filter(k => n[k]).map(k => `<i style="width:${n[k] / tot * 100}%;background:${cls[k]}" title="${k} · ${SCALE[k]}: ${n[k]} ratings"></i>`).join("");
+  const strong = n[4] + n[5];
+  return `<div class="c"><div class="ct">${I("star")}Rating mix<span class="r">${tot} ratings</span></div><div class="kv">${Math.round(strong / tot * 100)}<small>% rated Strong or Excellent</small></div>
+  <div class="stack">${parts}</div><div class="lg" style="margin-top:12px">${[1, 2, 3, 4, 5].map(k => `<span><i style="background:${cls[k]}"></i>${k} ${SCALE[k]} · ${n[k]}</span>`).join("")}</div></div>`;
+}
+function jobCard(subs) {
+  const m = {}; subs.forEach(f => (m[f.job] = m[f.job] || []).push(avg(f.r)));
+  const rows = Object.entries(m).map(([j, a]) => [j, a.length, a.reduce((p, c) => p + c, 0) / a.length]).sort((a, b) => b[1] - a[1]);
+  return `<div class="c"><div class="ct">${I("truck")}Average by job type<span class="r">Number of jobs observed</span></div>${rows.map(r => `<div class="hb"><span>${esc(r[0])} <small class="m" style="font-weight:800">· ${r[1]}</small></span><div class="bar"><i style="width:${r[2] / 5 * 100}%"></i></div><b>${r[2].toFixed(1)}</b></div>`).join("")}</div>`;
 }
 function hb(i, v, was, low) {
   const d = was ? v - was : 0;
@@ -244,6 +275,7 @@ function hb(i, v, was, low) {
 function vTrainee() {
   const p = S.pair, ws = weekStats();
   return `<div class="hd"><div><div class="h1">My trainee</div><div class="sub">One mentor, one trainee. Pairing ends automatically when the trainee graduates or leaves the program.</div></div></div>
+  ${timeline(ws)}
   <div class="g gs"><div class="c"><div style="display:flex;gap:14px;align-items:center"><div class="av big tav">${ini(p.name)}</div><div class="rm"><b style="font-size:18px">${esc(p.name)}</b><span>${esc(p.id)}${p.id.startsWith("TMP") ? " · temporary ID until the company account is linked" : ""}</span></div><span class="pill g">Paired</span></div>
   <div class="rows" style="margin-top:12px">
   ${[["Cohort", p.cohort], ["Location", p.cohort.split(" · ")[0] + " Training Center"], ["Program", "Reimagined New Hire Training · 9 weeks"], ["Field weeks", ws.map(w => "Week " + w.wk).join(", ")], ["Graduation", fmt(ws[ws.length - 1].last)], ["Paired since", p.since + " · confirmed by you"]].map(r => `<div class="row"><div class="rm"><span>${r[0]}</span><b>${esc(r[1])}</b></div></div>`).join("")}</div></div>
@@ -260,7 +292,7 @@ function vResources() {
 }
 function vHistory() {
   const h = S.history;
-  if (!h.length) return `<div class="hd"><div><div class="h1">Past trainees</div><div class="sub">Trainees you mentored before. Read-only.</div></div></div><div class="c"><div class="empty">No past trainees yet. They appear here after graduation.</div></div>`;
+  if (!h.length) return `<div class="hd"><div><div class="h1">Past trainees</div><div class="sub">Trainees you mentored before. Read-only.</div></div></div><div class="c">${emptyState("grad", "No past trainees yet", "They appear here after graduation.")}</div>`;
   const tf = h.reduce((p, x) => p + x.forms, 0), gain = h.reduce((p, x) => p + (x.avgLast - x.avgFirst), 0) / h.length;
   const fd = h.reduce((p, x) => p + x.fieldDays, 0), ot = Math.round(h.reduce((p, x) => p + x.onTime * x.forms, 0) / tf);
   const cols = "grid-template-columns:minmax(0,1.5fr) 110px 70px 90px 80px 70px 150px 70px";
@@ -269,6 +301,7 @@ function vHistory() {
   ${kpi("form", "Forms submitted", `${tf}<small> · ${(tf / h.length).toFixed(1)} per trainee</small>`, `Across ${fd} field days with your trainees.`, "history")}
   ${kpi("chart", "Average improvement", `${gain >= 0 ? "+" : ""}${gain.toFixed(1)}<small> / 5</small>`, "Change from first to last field week rating, averaged across trainees.", "history")}
   ${kpi("check", "Forms on time", `${ot}<small>%</small>`, `Submitted within ${CONFIG.editDays} day of the visit, all past trainees.`, "history")}</div>
+  <div class="c"><div class="ct">${I("chart")}Rating growth per trainee<span class="r">First → last field week, out of 5</span></div>${growth(h)}</div>
   <div class="c"><div class="ct">${I("hist")}Trainee summaries<span class="r">${h.length} trainee${h.length === 1 ? "" : "s"}</span></div>
   <div class="tb h t2" style="${cols}"><span>Trainee</span><span>Graduated</span><span>Forms</span><span>Field days</span><span>On time</span><span>Safety</span><span>Rating first → last</span><span>Change</span></div>
   ${h.map(x => { const d = x.avgLast - x.avgFirst; return `<div class="tb t2" style="${cols};align-items:start"><div style="display:flex;gap:9px;align-items:flex-start"><div class="av tav" style="width:28px;height:28px;font-size:10.5px">${ini(x.name)}</div><div class="rm"><b>${esc(x.name)}</b><span>${esc(x.cohort)} · paired ${x.paired}</span>
@@ -277,6 +310,19 @@ function vHistory() {
   <span>${x.safety ? `<span class="pill r">${x.safety}</span>` : `<span class="pill x">0</span>`}</span>
   <span><span class="sc5 ${sc(x.avgFirst)}">${x.avgFirst.toFixed(1)}</span> → <span class="sc5 ${sc(x.avgLast)}">${x.avgLast.toFixed(1)}</span></span><b style="color:${d >= 0 ? "var(--deep)" : "#a3342f"}">${d >= 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)}</b></div>`; }).join("")}
   <div class="lg"><span>Field days = days out with you · Safety = forms with a safety concern raised · Change = last field week rating minus first</span></div></div>`;
+}
+function growth(h) {
+  const L = 130, R = 40, W = 700, rowH = 34, H = h.length * rowH + 24, X = v => L + (v - 1) / 4 * (W - L - R);
+  const grid = [1, 2, 3, 4, 5].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H - 22}" stroke="${v === 3 ? "#9fb8a8" : "#e8efeb"}" ${v === 3 ? 'stroke-dasharray="4 4"' : ""}/><text x="${X(v)}" y="${H - 6}" font-size="10" fill="#7b8a82" text-anchor="middle">${v}</text>`).join("");
+  const rows = h.map((x, i) => { const y = i * rowH + 17; return `<text x="0" y="${y + 4}" font-size="12" font-weight="700" fill="#17372a">${esc(x.name)}</text><line x1="${X(x.avgFirst)}" x2="${X(x.avgLast)}" y1="${y}" y2="${y}" stroke="#9fd0b2" stroke-width="3" stroke-linecap="round"/><circle cx="${X(x.avgFirst)}" cy="${y}" r="5" fill="#fff" stroke="#2f6b4f" stroke-width="2"><title>${esc(x.name)} · first field week ${x.avgFirst.toFixed(1)}</title></circle><circle cx="${X(x.avgLast)}" cy="${y}" r="5" fill="#2f6b4f" stroke="#fff" stroke-width="2"><title>${esc(x.name)} · last field week ${x.avgLast.toFixed(1)}</title></circle><text x="${X(x.avgLast) + 12}" y="${y + 4}" font-size="11" font-weight="800" fill="#17372a">${x.avgLast.toFixed(1)}</text>`; }).join("");
+  return `<svg class="growth" viewBox="0 0 ${W} ${H}" role="img" aria-label="First and last field week rating per past trainee">${grid}${rows}</svg><div class="lg"><span><i style="background:#fff;border:2px solid var(--deep)"></i>First field week</span><span><i style="background:var(--deep)"></i>Last field week</span></div>`;
+}
+function timeline(ws) {
+  const first = ws[0], tv = visits().find(x => x.when === "today"), pos = tv ? ((tv.wk - 1) * 5 + tv.d - 0.5) / 45 * 100 : 0;
+  const fw = new Map(ws.map(w => [w.wk, w]));
+  const cells = Array.from({ length: 9 }, (_, i) => { const w = fw.get(i + 1); return `<div class="tl ${w ? "f " + w.state : ""}" title="Week ${i + 1}${w ? " · " + w.title : ""}"><b>${i + 1}</b>${w ? `<span>${w.state === "now" ? "Now" : "Field"}</span>` : ""}</div>`; }).join("");
+  return `<div class="c"><div class="ct">${I("cal")}9-week program<span class="r">Field weeks are highlighted · you are in week ${tv ? tv.wk : "–"}</span></div><div class="tlw"><div class="tlg">${cells}</div></div>
+  <div class="lg"><span><i style="background:var(--deep)"></i>Field week, complete</span><span><i style="background:#9fd0b2"></i>Field week, this week</span><span><i style="background:#fff;border:1px dashed #9fb8a8"></i>Field week, upcoming</span><span><i style="background:#eef1ef"></i>In class</span></div></div>`;
 }
 function vHelp() {
   const q = [["How do I know who to mentor?", "Your manager tells you the trainee's name and ID. Search for them in Find my trainee."],
@@ -300,7 +346,7 @@ function vFind() {
   const states = [...new Set(DIRECTORY.map(d => d.state))], cities = [...new Set(DIRECTORY.filter(d => d.state === f.st).map(d => d.city))], cos = DIRECTORY.filter(d => d.state === f.st && d.city === f.ci);
   const sel = f.sel && all.find(t => t.id === f.sel);
   const step = sel ? 2 : 1;
-  return `<div class="lgp"><div class="lgs"><div class="t">Become a trainee's field mentor</div>
+  return `<div class="lgp"><div class="lgs">${illo("find", 84)}<div class="t">Become a trainee's field mentor</div>
   <div><b>1 · Your manager assigns you</b><span>You'll get the trainee's name and ID.</span></div><div><b>2 · Find them here</b><span>Search by name or ID, or browse by location.</span></div><div><b>3 · Confirm</b><span>Check the cohort and instructor, then confirm. One trainee at a time.</span></div>
   <div><b>Not listed?</b><span>New hires may still be joining. Ask the instructor, or try again later.</span></div>
   ${S.pair || S.scene !== "first" ? `<span class="btn gh xs" data-a="closefind" style="align-self:flex-start">Back to portal</span>` : ""}</div>
@@ -333,7 +379,7 @@ function formModal() {
   const v = visits().filter(x => x.field && x.when !== "future" && !x.cancel);
   const rated = f.r.filter(x => x !== null).length;
   const rate = (i) => `<div class="rate">${[1, 2, 3, 4, 5].map(n => `<span class="${f.r[i] === n ? "on" : ""}" ${ro ? "" : `data-a="rate" data-i="${i}" data-v="${n}"`} title="${SCALE[n]}">${n}</span>`).join("")}<span class="na ${f.r[i] === 0 ? "on" : ""}" ${ro ? "" : `data-a="rate" data-i="${i}" data-v="0"`} title="Not part of this job">Not seen</span></div>`;
-  return `<div class="ovl" data-a="ovl"><div class="modal wide" data-stop="1"><div class="mh"><div class="ico">${I("form")}</div><div><h3>${ro ? "Feedback form" : f.status === "draft" && m.existing ? "Continue feedback form" : m.existing ? "Edit feedback form" : "New feedback form"}</h3><p>${esc(S.pair.name)} · ${esc(S.pair.cohort)}${ro ? " · locked" : ""}</p></div><span class="ib x" data-a="close">${I("x")}</span></div>
+  return `<div class="ovl" data-a="ovl"><div class="modal wide" data-stop="1"><div class="mh"><div class="av tav">${ini(S.pair.name)}</div><div><h3>${ro ? "Evaluation" : f.status === "draft" && m.existing ? "Continue evaluation" : m.existing ? "Edit evaluation" : "Evaluate " + S.pair.name.split(" ")[0]}</h3><p>${esc(S.pair.name)} · ${esc(S.pair.cohort)}${ro ? " · locked" : ""}</p></div>${rated ? `<span class="liveavg ${sc(avg(f.r))}" title="Average of rated criteria so far">${avg(f.r).toFixed(1)}<small> avg</small></span>` : ""}<span class="ib x" data-a="close">${I("x")}</span></div>
   <div class="mb">${ro ? `<div class="notice x">${I("lock")}Submitted ${fmt(pd(f.subOn || f.date))}. Locked after the edit window.</div>` : ""}
   <div class="g g3" style="gap:10px"><div class="fld"><label>Visit date</label><select data-f="date" ${ro ? "disabled" : ""}>${v.map(x => `<option value="${x.key}" ${x.key === f.date ? "selected" : ""}>${fmt(x.date)} · Wk ${x.wk}</option>`).join("")}</select></div>
   <div class="fld"><label>Type of job</label><select data-f="job" ${ro ? "disabled" : ""}>${JOB_TYPES.map(j => `<option ${j === f.job ? "selected" : ""}>${j}</option>`).join("")}</select></div>
@@ -345,8 +391,8 @@ function formModal() {
   <label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:13px;color:#a3342f;cursor:pointer"><input type="checkbox" data-a="safety" ${f.safety ? "checked" : ""} ${ro ? "disabled" : ""} style="accent-color:#c0453f"> I saw a safety concern on this job</label>
   ${f.safety ? `<div class="fld"><label>Describe the safety concern</label><textarea class="ta" data-f="safetyNote" ${ro ? "disabled" : ""} placeholder="What happened and what you did">${esc(f.safetyNote)}</textarea><span class="m sm">The instructor is told as soon as you submit.</span></div>` : ""}
   <div class="err" id="ferr">${m.err || ""}</div></div>
-  <div class="mf">${m.guard ? `<span class="l" style="color:#7a4e0f">You have unsaved changes.</span><span class="btn gh" data-a="keepedit">Keep editing</span><span class="btn dng" data-a="discard">Discard changes</span></div></div></div>` : `<span class="l">${ro ? "" : "Shared with the trainee and instructor when submitted. No pass or fail."}</span>
-  ${ro ? `<span class="btn gh" data-a="close">Close</span>` : `${m.existing && f.status === "draft" ? `<span class="btn dng" data-a="deldraft">Delete draft</span>` : ""}${f.status === "draft" ? `<span class="btn gh" data-a="savedraft">Save draft</span>` : ""}<span class="btn" data-a="submitform">${I("check")}${f.status === "submitted" ? "Save changes" : "Submit"}</span>`}</div></div></div>`}`;
+  <div class="mf">${m.guard ? `<span class="l" style="color:#7a4e0f">You have unsaved changes.</span><span class="btn gh" data-a="keepedit">Keep editing</span><span class="btn dng" data-a="discard">Discard changes</span></div></div></div>` : `<span class="l">${ro ? "" : "Your ratings are shared with the trainee and instructor when submitted. Feedback only, no pass or fail."}</span>
+  ${ro ? `<span class="btn gh" data-a="close">Close</span>` : `${m.existing && f.status === "draft" ? `<span class="btn dng" data-a="deldraft">Delete draft</span>` : ""}${f.status === "draft" ? `<span class="btn gh" data-a="savedraft">Save draft</span>` : ""}<span class="btn" data-a="submitform">${I("check")}${f.status === "submitted" ? "Save changes" : "Submit evaluation"}</span>`}</div></div></div>`}`;
 }
 function cancelModal() {
   const m = S.modal;
